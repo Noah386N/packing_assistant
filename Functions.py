@@ -9,17 +9,6 @@ from copy import deepcopy
 #Festlegen des Current trips (trip der durhc selection kreeirt wird, ist immer der current trip, so können wir später evtl. erweitern falls wir mehrere trips haben wollen)
 Function_1= None #Function_1 = unser aktueller trip, wir müssen Variable schon hier definieren, damit man zb Funktion 2 nicht aufrufen kann, ohne das Function_1 etwas enthält (Würde sonst abstürzen weil trip leer = Show Items funktioniert nicht)
 
-def selection():
-    print("1   Generate Trip")
-
-    Choice = int(input("Choose Function "))
-    if Choice == 1:
-        Function_1 = Generate_Trip()
-        print(Function_1)       #Use loop with f string instead of print so every item gets own line.
-    else:
-        print("Function not definded!")
-        return None
-
 #Calculating the amount of items needed for duration
 def calculate_quantity(item, duration):
     if item["Per Day"] is None:
@@ -67,9 +56,8 @@ def get_status_text(item) : #Hilfsfunktion, damit wir packing status nicht einfa
     else : 
         return "unpacked"
 
-def show_items(trip) : 
-
-    if len(trip["packing_list"]) == 0:
+def show_items(trip):
+    if len(trip) == 0:
        print("Packing list is empty.")
 
     else :
@@ -77,7 +65,7 @@ def show_items(trip) :
        print("-----------------------------------------------------------------")
        print(f"{'Name':<20} | {'Quantity':<10} | {'Category':<15} | {'Status':<10}|")
        print("-----------------------------------------------------------------")
-       for item in trip["packing_list"] :
+       for item in trip:
 
            status = get_status_text(item)
 
@@ -91,15 +79,14 @@ def show_items(trip) :
 
                
 def show_unpacked_items(trip):
-    
-    if len(trip["packing_list"]) == 0:
+    if len(trip) == 0:
         print("Packing list is empty.")
 
     else:
 
         unpacked_found = False
 
-        for item in trip["packing_list"]:
+        for item in trip:
 
             if item["Packing Status"] == False:
                 unpacked_found = True
@@ -112,7 +99,7 @@ def show_unpacked_items(trip):
         print(f"{'Name':<20} | {'Quantity':<10} | {'Category':<15} | {'Status':<10}|")
         print("-----------------------------------------------------------------")
 
-        for item in trip["packing_list"]:
+        for item in trip:
 
             if item["Packing Status"] == False:
 
@@ -161,7 +148,7 @@ def search_item(trip):
 
 # User_story_7
 def Mark_Item_As_Packed(trip):
-    packing_list = trip["packing_list"]
+    packing_list = trip
     item_name = input("Which item do you want to mark as packed? ")
 
     found = False
@@ -178,7 +165,7 @@ def Mark_Item_As_Packed(trip):
 
 # User_story_8
 def Mark_Item_As_Unpacked(trip):
-    packing_list = trip["packing_list"]
+    packing_list = trip
     item_name = input("Which item do you want to mark as unpacked? ")
     found = False
 
@@ -198,7 +185,7 @@ def Mark_Item_As_Unpacked(trip):
 
 #User_story_9
 def Show_Packing_Progress(trip):
-    packing_list = trip["packing_list"]
+    packing_list = trip
 
     if len(packing_list) == 0:
         print("Error: Packing list is empty.")
@@ -216,44 +203,85 @@ def Show_Packing_Progress(trip):
 
     print(packed_items, "of", total_items, "items packed -", str(percentage) + "%")
  
-def add_item():
-    add_item_selection = choose_packinglist()
+def add_item(trip):
     new_item = input("What new item would you like to add? ")
     new_item_amount = int(input("How much/many would you like to add? "))
     if new_item == "" or new_item_amount == "":
-        return("No item definded/no amount specified")
+        print("No item definded/no amount specified")
     elif new_item_amount <= 0:
-        return("Quantity cannot be 0 or lower")
+        print("Quantity cannot be 0 or lower")
+    
     else:
-        add_item_selection.append({"Name" : new_item, "Quantity" : new_item_amount, "Category" : "undefined", "Packing Status" : False})
-        return show_items()
+        trip.append({"Name" : new_item, "Quantity" : new_item_amount, "Category" : "undefined", "Packing Status" : False})
+        return show_items(trip)
        
        
-def edit_item():
-    edit_item_selection = choose_packinglist()
+def edit_item(trip):
+    packing_list = trip
     item_choice = input("Name Item to edit: ")    
-    for items in packing_list_1:
+    for items in packing_list:
         if items["Name"].lower().strip() == item_choice.lower().strip():
-            updated_quantity = str(input("How much/many do you want/need? "))
+            updated_quantity = int(input("How much/many do you want/need? "))
             if updated_quantity <= 0:
-                return("Quantity cannot be 0 or lower")
+                print("Quantity cannot be 0 or lower")
             else:
                 items["Quantity"] = updated_quantity
             items["Category"] = input("What is the Item's new Category? ")
-            return show_items(edit_item_selection)
+            return show_items(packing_list)
         else:
-            return("Item is not in the packing List")
+            print("Item is not in the packing List")
 
-def delete_item():
-    delete_item_selection = choose_packinglist()
-    item_choice = input("Choose Item to edit: ")    
-    for items in delete_item_selection:
+def delete_item(trip):
+    packing_list = trip
+    item_choice = input("Choose Item to delete: ")    
+    for items in packing_list:
         if items["Name"].lower().strip() == item_choice.lower().strip():
-            
-            return show_items(delete_item_selection)
+            packing_list.remove(items)
+            return show_items(packing_list)
         else:
-            return("Item is not in the packing List")
+            print("Item is not in the packing List")
+        
+def selection():
+    while True:
+        print("1   Generate Trip")
+        print("2   Show Items")
+        print("3   Show unpacked Items")
+        print("4   Add Item")
+        print("5   Delete Item")
+        print("6   Edit Item")
+        print("7   Mark Item as packed")
+        print("8   Mark Item as unpacked")
+        print("9   Show packing progress")
+        print("10  Search Item")
+        
+
+        Choice = int(input("Choose Function "))
+        if Choice == 1:
+            Generate_Trip()
+        elif Choice == 2:
+            show_items(choose_packinglist())
+        elif Choice == 3:
+            show_unpacked_items(choose_packinglist())
+        elif Choice == 4:
+            add_item(choose_packinglist())
+        elif Choice == 5:
+            delete_item(choose_packinglist())    
+        elif Choice == 6:
+            edit_item(choose_packinglist())
+        elif Choice == 7:
+            Mark_Item_As_Packed(choose_packinglist())
+        elif Choice == 8:
+            Mark_Item_As_Unpacked(choose_packinglist())
+        elif Choice == 9:
+            Show_Packing_Progress()
+        elif Choice == 10: 
+            search_item()     #Use loop with f string instead of print so every item gets own line.
+        else:
+            print("Function not definded!")
+            return None
+
+
 #Function_1 = selection() #Function 1 = Aktueller Trip, könnten wir umbennennen (Zugriffspunkt für alle Funktionen)
 #function only runs if started in this file
-if __name__ == "__main__":
-    selection()
+
+selection()
