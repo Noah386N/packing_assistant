@@ -1,5 +1,5 @@
 packing_list_1 = []
-list_of_trips = {}
+list_of_trips = []
 #importing python math package in order to calculate rounding up/down etc
 import math                                             
 from General_Data import Beach_Trip, Skiing_Trip
@@ -17,7 +17,7 @@ def selection():
         Function_1 = Generate_Trip()
         print(Function_1)       #Use loop with f string instead of print so every item gets own line.
     else:
-        print("not definded")
+        print("Function not definded!")
         return None
 
 #Calculating the amount of items needed for duration
@@ -39,9 +39,11 @@ def fill_packing_list(trip, duration):
 def Generate_Trip():
     location = input("Chose your Trip: Beach or Skiing? ")
     if location.lower().strip() == "beach":
-        chosen_trip = Beach_Trip        
+        chosen_trip = Beach_Trip
+        list_of_trips.append(chosen_trip)        
     elif location.lower().strip() == "skiing":
-        chosen_trip = Skiing_Trip       
+        chosen_trip = Skiing_Trip
+        list_of_trips.append(chosen_trip)        
     else:
         return"No Predefined Trip exists! / Check your spelling!"
     duration = int(input("How many days is your Trip? "))
@@ -50,7 +52,9 @@ def Generate_Trip():
 #Is it possible it runs into an error if you first type in a wrong input so ex. misspelled "Skiing" and then try again? 
 
 def choose_packinglist() : 
-    packinglist_choice = input("Choose packing list: ")    
+    packinglist_choice = input("Choose packing list: ")
+    if list_of_trips == []:
+        return("No Trips defined!")    
     for trips in list_of_trips:
         if trips["Location"].lower().strip() == packinglist_choice.lower().strip():
             return trips["packing_list"]
@@ -213,23 +217,42 @@ def Show_Packing_Progress(trip):
     print(packed_items, "of", total_items, "items packed -", str(percentage) + "%")
  
 def add_item():
+    add_item_selection = choose_packinglist()
     new_item = input("What new item would you like to add? ")
-    new_item_amount = input("How much/many would you like to add? ")
+    new_item_amount = int(input("How much/many would you like to add? "))
     if new_item == "" or new_item_amount == "":
         return("No item definded/no amount specified")
+    elif new_item_amount <= 0:
+        return("Quantity cannot be 0 or lower")
     else:
-        packing_list_1.append({"Name" : new_item, "Quantity" : int(new_item_amount), "Category" : "undefined", "Packing Status" : False})
-        return(packing_list_1)
+        add_item_selection.append({"Name" : new_item, "Quantity" : new_item_amount, "Category" : "undefined", "Packing Status" : False})
+        return show_items()
+       
        
 def edit_item():
-    item_choice = input("Choose Item to edit: ")    
+    edit_item_selection = choose_packinglist()
+    item_choice = input("Name Item to edit: ")    
     for items in packing_list_1:
         if items["Name"].lower().strip() == item_choice.lower().strip():
-            items["Quantity"] = str(input("How much/many do you want/need? "))
-            items["Category"] = input("what is the Item's Category? ")
-            return(packing_list_1)
-    return("Item is not in the packing List")
+            updated_quantity = str(input("How much/many do you want/need? "))
+            if updated_quantity <= 0:
+                return("Quantity cannot be 0 or lower")
+            else:
+                items["Quantity"] = updated_quantity
+            items["Category"] = input("What is the Item's new Category? ")
+            return show_items(edit_item_selection)
+        else:
+            return("Item is not in the packing List")
 
+def delete_item():
+    delete_item_selection = choose_packinglist()
+    item_choice = input("Choose Item to edit: ")    
+    for items in delete_item_selection:
+        if items["Name"].lower().strip() == item_choice.lower().strip():
+            
+            return show_items(delete_item_selection)
+        else:
+            return("Item is not in the packing List")
 #Function_1 = selection() #Function 1 = Aktueller Trip, könnten wir umbennennen (Zugriffspunkt für alle Funktionen)
 #function only runs if started in this file
 if __name__ == "__main__":
