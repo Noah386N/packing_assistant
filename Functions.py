@@ -79,6 +79,11 @@ def show_items(trip):
 
                
 def show_unpacked_items(trip):
+
+    if trip == "No Trips defined!" or trip == "Trip is not defined! / Check your spelling!":
+        print(trip)
+        return
+
     if len(trip) == 0:
         print("Packing list is empty.")
 
@@ -96,7 +101,7 @@ def show_unpacked_items(trip):
             return
 
         print("-----------------------------------------------------------------")
-        print(f"{'Name':<20} | {'Quantity':<10} | {'Category':<15} | {'Status':<10}|")
+        print(f"{'Name':<35} | {'Quantity':<10} | {'Category':<30} | {'Status':<10}|")
         print("-----------------------------------------------------------------")
 
         for item in trip:
@@ -106,43 +111,55 @@ def show_unpacked_items(trip):
                 status = get_status_text(item)
 
                 print(
-                    f"{item['Name']:<20} | "
+                    f"{item['Name']:<35} | "
                     f"{item['Quantity']:<10} | "
-                    f"{item['Category']:<15} | "
+                    f"{item['Category']:<30} | "
                     f"{status:<10}|"
                 )
 
         print("-----------------------------------------------------------------")
 
 def search_item(trip):
+    if trip == "No Trips defined!" or trip == "Trip is not defined! / Check your spelling!":
+        print(trip)
+        return
 
-    search_name = input("Enter item name: ")
+    if len(trip) == 0:
+        print("Packing list is empty.")
+        return
 
-    for item in trip["packing_list"]:
+    search_name = input("Enter item name: ").lower().strip()
+    if search_name == "":
+        print("Error: Please enter an item name.")
+        return
 
-        item_name = item["Name"].lower()
-        search_name_lower = search_name.lower()
+    found = False
 
-        if item_name == search_name_lower:
+    for item in trip:
+        item_name = item["Name"].lower().strip()
+
+        if search_name in item_name:
+            
+            if found == False:
+                print("-----------------------------------------------------------------------------------------------")
+                print(f"{'Name':<35} | {'Quantity':<10} | {'Category':<30} | {'Status':<10}|")
+                print("-----------------------------------------------------------------------------------------------")
+                found = True
 
             status = get_status_text(item)
 
-            print("-----------------------------------------------------------------")
-            print(f"{'Name':<20} | {'Quantity':<10} | {'Category':<15} | {'Status':<10}|")
-            print("-----------------------------------------------------------------")
-
             print(
-                f"{item['Name']:<20} | "
+                f"{item['Name']:<35} | "
                 f"{item['Quantity']:<10} | "
-                f"{item['Category']:<15} | "
+                f"{item['Category']:<30} | "
                 f"{status:<10}|"
             )
 
-            print("-----------------------------------------------------------------")
+    if found == True:
+        print("-----------------------------------------------------------------------------------------------")
+    else:
+        print("Item not found.")
 
-            return
-
-    print("Item not found.")
     
 
 
@@ -275,7 +292,7 @@ def selection():
         elif Choice == 9:
             Show_Packing_Progress()
         elif Choice == 10: 
-            search_item()     #Use loop with f string instead of print so every item gets own line.
+            search_item(choose_packinglist())     #Use loop with f string instead of print so every item gets own line.
         else:
             print("Function not definded!")
             return None
