@@ -148,16 +148,18 @@ def search_item(trip):
 
 # User_story_7
 def Mark_Item_As_Packed(trip):
-    packing_list = trip
+    packing_list = trip["packing_list"]
     item_name = input("Which item do you want to mark as packed? ")
-
     found = False
 
     for item in packing_list:
         if item["Name"].lower().strip() == item_name.lower().strip():
-            item["Packing Status"] = True
             found = True
-            print(item["Name"], "has been marked as packed.")
+            if item["Packing Status"] == False:
+                item["Packing Status"] = True
+                print(item["Name"], "has been marked as packed.")
+            else:
+                print(item["Name"], "is already packed.")
             break
 
     if found == False:
