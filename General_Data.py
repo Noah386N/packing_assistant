@@ -19,18 +19,10 @@ item_12= {"Name" : "Flipflops", "Quantity" : 0, "Per Day" : None, "Category" : "
 packing_list_beach = [item_1,item_2,item_3,item_4,item_9,item_10,item_11,item_12]
 packing_list_skiing = [item_1,item_2, item_3, item_4,item_5,item_6,item_7,item_8]
 
-Beach_Trip = {"Location" : "Beach", 
+Beach_Trip = {"Name" : None, "Location" : "Beach", 
         "Duration" : 0, 
         "packing_list" :packing_list_beach}
 
-Skiing_Trip = {"Location" : "Skiing", 
+Skiing_Trip = {"Name" : None, "Location" : "Skiing", 
         "Duration" : 0, 
         "packing_list" :packing_list_skiing}
-
-
-#List_of_Trips = {"Trip_1" : 
-   #              {"Location" : "Beach", 
-    #              "Duration" : 7 ,
-     #             "Packing_list_1" : [Packing_List_1]}
-        #         }
-

@@ -1,5 +1,6 @@
 packing_list_1 = []
 list_of_trips = []
+filled_trip = None
 #importing python math package in order to calculate rounding up/down etc
 import math                                             
 from General_Data import Beach_Trip, Skiing_Trip
@@ -27,16 +28,15 @@ def fill_packing_list(trip, duration):
         
 #10 Generate the trip calling user input and putting it through predefined functions
 def Generate_Trip():
+    global filled_trip
     location = input("Chose your Trip: Beach or Skiing? ")
     if location.strip() == (""):        #Acceptance Criteria: Empty Destinations are not accepted
         print("No Trip was entered!")
         return None
     if location.lower().strip() == "beach":
-        chosen_trip = Beach_Trip
-        list_of_trips.append(chosen_trip)        
+        chosen_trip = Beach_Trip      
     elif location.lower().strip() == "skiing":
-        chosen_trip = Skiing_Trip
-        list_of_trips.append(chosen_trip)        
+        chosen_trip = Skiing_Trip    
     else:
         print("No Predefined Trip exists! / Check your spelling!")
         return None         #Fixes problem with wrong input
@@ -50,19 +50,22 @@ def Generate_Trip():
         except ValueError:      #Acceptance Criteria: Duration must be a positive number ("seven" instead of 7 prevented)
             print("Please enter a valid number. ")
     filled_trip = fill_packing_list(chosen_trip, duration)
+    filled_trip["Name"] = (input("Name your trip. "))
+        #controll name redundancy
     list_of_trips.append(filled_trip)       #Trip gets added to the list of trips for choose_packinglist choice
     return filled_trip
 #Is it possible it runs into an error if you first type in a wrong input so ex. misspelled "Skiing" and then try again? 
 
 def choose_packinglist() : 
-    packinglist_choice = input("Choose packing list: ")
-    if list_of_trips == []:
-        return("No Trips defined!")    
+    global filled_trip
+    for trip in list_of_trips:
+        print("- ", trip["Name"])
+    packinglist_choice = input("Which trips packing-list would you like to select? ")  
     for trips in list_of_trips:
-        if trips["Location"].lower().strip() == packinglist_choice.lower().strip():
-            return trips["packing_list"]
-        else:
-            return("Trip is not defined! / Check your spelling!")
+        if trips["Name"].lower().strip() == packinglist_choice.lower().strip():
+            filled_trip = trips
+            return filled_trip
+    print("Trip is not defined! / Check your spelling!")      
 
 def get_status_text(item) : #Hilfsfunktion, damit wir packing status nicht einfach True oder False haben sondern False = Unpacked True = Packed (Schönere klarere Darstellung)
     if item ["Packing Status"] == True : 
@@ -296,42 +299,98 @@ def Load_Data():
     list_of_trips.clear()
     list_of_trips.extend(loaded_trips)
     print (len(list_of_trips), "trip(s) loaded.")
+    if len(list_of_trips) > 0:
+        choose_packinglist()
+    else:
+        print("No Data to save. Please generate Trip.")
         
 def selection():
     while True:
+        print("-----------------------------------------------------------------------------------------------")
+        if filled_trip is None:
+            print("Current Packing-List: None (please generate a trip first).")
+        else:
+            print(f"Current Packing-List: {filled_trip["Name"]}")
+        print("-----------------------------------------------------------------------------------------------")
+
         print("1   Generate Trip")
-        print("2   Show Items")
-        print("3   Show unpacked Items")
-        print("4   Add Item")
-        print("5   Delete Item")
-        print("6   Edit Item")
-        print("7   Mark Item as packed")
-        print("8   Mark Item as unpacked")
-        print("9   Show packing progress")
-        print("10  Search Item")
+        print("2   Choose Packing-List")
+        print("3   Show Items")
+        print("4   Show unpacked Items")
+        print("5   Add Item")
+        print("6   Delete Item")
+        print("7   Edit Item")
+        print("8   Mark Item as packed")
+        print("9   Mark Item as unpacked")
+        print("10  Show packing progress")
+        print("11  Search Item")
+        print("12  Save Data")
+        print("13  Load Data")
+        print("14  Exit")
         
 
         Choice = int(input("Choose Function "))
         if Choice == 1:
             Generate_Trip()
         elif Choice == 2:
-            show_items(choose_packinglist())
-        elif Choice == 3:
-            show_unpacked_items(choose_packinglist())
+            if list_of_trips:
+                choose_packinglist()
+            else:
+                print("No Trips defined. Please generate Trip.")
+        elif Choice == 3:   
+            if list_of_trips:
+                show_items(filled_trip["packing_list"])
+            else:
+                print("No Data to save. Please generate Trip.")
         elif Choice == 4:
-            add_item(choose_packinglist())
+            if list_of_trips:
+                show_unpacked_items(filled_trip["packing_list"])
+            else:
+                print("No Trips defined. Please generate Trip.")
         elif Choice == 5:
-            delete_item(choose_packinglist())    
+            if list_of_trips:    
+                add_item(filled_trip["packing_list"])
+            else:
+                print("No Trips defined. Please generate Trip.")    
         elif Choice == 6:
-            edit_item(choose_packinglist())
+            if list_of_trips:
+                delete_item(filled_trip["packing_list"])    
+            else:
+                print("No Trips defined. Please generate Trip.")       
         elif Choice == 7:
-            Mark_Item_As_Packed(choose_packinglist())
+            if list_of_trips:
+                edit_item(filled_trip["packing_list"])
+            else:
+                print("No Trips defined. Please generate Trip.")    
         elif Choice == 8:
-            Mark_Item_As_Unpacked(choose_packinglist())
+            if list_of_trips:
+                Mark_Item_As_Packed(filled_trip["packing_list"])
+            else:
+                print("No Trips defined. Please generate Trip.")
         elif Choice == 9:
-            Show_Packing_Progress()
-        elif Choice == 10: 
-            search_item(choose_packinglist())     #Use loop with f string instead of print so every item gets own line.
+            if list_of_trips:
+                Mark_Item_As_Unpacked(filled_trip["packing_list"])
+            else:
+                print("No Trips defined. Please generate Trip.")    
+        elif Choice == 10:
+            if list_of_trips:
+                Show_Packing_Progress()
+            else:
+                print("No Trips defined. Please generate Trip.")    
+        elif Choice == 11: 
+            if list_of_trips:
+                search_item(filled_trip["packing_list"])
+            else:
+                print("No Trips defined. Please generate Trip.")
+        elif Choice == 12:
+            if list_of_trips:
+                Save_Data()
+            else:
+                print("No Data to save. Please generate Trip.")
+        elif Choice == 13:
+            Load_Data()
+        elif Choice == 14:
+            break
         else:
             print("Function not definded!")
             return None
