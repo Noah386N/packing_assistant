@@ -182,7 +182,7 @@ def search_item(trip):
 
 # User_story_7
 def Mark_Item_As_Packed(trip):
-    packing_list = trip["packing_list"]
+    packing_list = trip
     item_name = input("Which item do you want to mark as packed? ")
     found = False
 
@@ -374,7 +374,7 @@ def selection():
                 print("No Trips defined. Please generate Trip.")    
         elif Choice == 10:
             if list_of_trips:
-                Show_Packing_Progress()
+                Show_Packing_Progress(filled_trip["packing_list"])
             else:
                 print("No Trips defined. Please generate Trip.")    
         elif Choice == 11: 
