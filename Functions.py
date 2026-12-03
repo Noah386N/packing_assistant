@@ -79,20 +79,20 @@ def show_items(trip):
 
     else :
        
-       print("-----------------------------------------------------------------")
-       print(f"{'Name':<20} | {'Quantity':<10} | {'Category':<15} | {'Status':<10}|")
-       print("-----------------------------------------------------------------")
+       print("-----------------------------------------------------------------------------------------------")
+       print(f"{'Name':<35} | {'Quantity':<10} | {'Category':<30} | {'Status':<10}|")
+       print("-----------------------------------------------------------------------------------------------")
        for item in trip:
 
            status = get_status_text(item)
 
            print(
-            f"{item['Name']:<20} | "
+            f"{item['Name']:<35} | "
             f"{item['Quantity']:<10} | "
-            f"{item['Category']:<15} | "
+            f"{item['Category']:<30} | "
             f"{status:<10}|"
             )
-    print("-----------------------------------------------------------------")
+    print("-----------------------------------------------------------------------------------------------")
 
                
 def show_unpacked_items(trip):
@@ -117,9 +117,9 @@ def show_unpacked_items(trip):
             print("All items are packed.")
             return
 
-        print("-----------------------------------------------------------------")
+        print("-----------------------------------------------------------------------------------------------")
         print(f"{'Name':<35} | {'Quantity':<10} | {'Category':<30} | {'Status':<10}|")
-        print("-----------------------------------------------------------------")
+        print("-----------------------------------------------------------------------------------------------")
 
         for item in trip:
 
@@ -134,7 +134,7 @@ def show_unpacked_items(trip):
                     f"{status:<10}|"
                 )
 
-        print("-----------------------------------------------------------------")
+        print("-----------------------------------------------------------------------------------------------")
 
 def search_item(trip):
     if trip == "No Trips defined!" or trip == "Trip is not defined! / Check your spelling!":
@@ -175,7 +175,7 @@ def search_item(trip):
     if found == True:
         print("-----------------------------------------------------------------------------------------------")
     else:
-        print("Item not found.")
+        print("No Item found.")
 
     
 
@@ -306,12 +306,12 @@ def Load_Data():
         
 def selection():
     while True:
-        print("-----------------------------------------------------------------------------------------------")
+        print("===============================================================================================")
         if filled_trip is None:
             print("Current Packing-List: None (please generate a trip first).")
         else:
             print(f"Current Packing-List: {filled_trip["Name"]}")
-        print("-----------------------------------------------------------------------------------------------")
+        print("===============================================================================================")
 
         print("1   Generate Trip")
         print("2   Choose Packing-List")
@@ -341,7 +341,7 @@ def selection():
             if list_of_trips:
                 show_items(filled_trip["packing_list"])
             else:
-                print("No Data to save. Please generate Trip.")
+                print("No Trips defined. Please generate Trip.")
         elif Choice == 4:
             if list_of_trips:
                 show_unpacked_items(filled_trip["packing_list"])
