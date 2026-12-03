@@ -242,12 +242,15 @@ def Show_Packing_Progress(trip):
 def add_item(trip):
     new_item = input("What new item would you like to add? ")
     new_item_amount = int(input("How much/many would you like to add? "))
+    new_item_category = input("What is the items Category? ")
     if new_item == "" or new_item_amount == "":
         print("No item definded/no amount specified")
     elif new_item_amount <= 0:
         print("Quantity cannot be 0 or lower")
     
     else:
+        if new_item_category == "":
+            new_item_category = "Undefined"
         trip.append({"Name" : new_item, "Quantity" : new_item_amount, "Category" : "undefined", "Packing Status" : False})
         return show_items(trip)
        
@@ -262,10 +265,14 @@ def edit_item(trip):
                 print("Quantity cannot be 0 or lower")
             else:
                 items["Quantity"] = updated_quantity
-            items["Category"] = input("What is the Item's new Category? ")
+            updated_category = input("What is the Item's new Category? ")
+            if updated_category.strip() == "":
+                pass
+            else:
+                items["Category"] = updated_category
             return show_items(packing_list)
-        else:
-            print("Item is not in the packing List")
+        
+    print("Item is not in the packing List")
 
 def delete_item(trip):
     packing_list = trip
@@ -274,8 +281,8 @@ def delete_item(trip):
         if items["Name"].lower().strip() == item_choice.lower().strip():
             packing_list.remove(items)
             return show_items(packing_list)
-        else:
-            print("Item is not in the packing List")
+        
+    print("Item is not in the packing List")
             
 #User Story 11 - AF
 #Saving the list of generated packing lists
