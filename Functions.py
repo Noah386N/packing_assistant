@@ -50,8 +50,20 @@ def Generate_Trip():
         except ValueError:      #Acceptance Criteria: Duration must be a positive number ("seven" instead of 7 prevented)
             print("Please enter a valid number. ")
     filled_trip = fill_packing_list(chosen_trip, duration)
-    filled_trip["Name"] = (input("Name your trip. "))
-        #controll name redundancy
+    while True:
+        name = (input("Name your trip. "))
+        if name.strip() == "":
+            print("No name was entered. Please name your trip.")
+            continue
+        name_taken = False
+        for trip in list_of_trips:
+            if name.lower().strip() == trip["Name"].lower().strip():
+                name_taken = True
+        if name_taken:
+            print("The chosen name is already taken. Please choose a different name")
+        else:
+            break
+    filled_trip["Name"] = name
     list_of_trips.append(filled_trip)       #Trip gets added to the list of trips for choose_packinglist choice
     return filled_trip
 #Is it possible it runs into an error if you first type in a wrong input so ex. misspelled "Skiing" and then try again? 
@@ -60,12 +72,13 @@ def choose_packinglist() :
     global filled_trip
     for trip in list_of_trips:
         print("- ", trip["Name"])
-    packinglist_choice = input("Which trips packing-list would you like to select? ")  
-    for trips in list_of_trips:
-        if trips["Name"].lower().strip() == packinglist_choice.lower().strip():
-            filled_trip = trips
-            return filled_trip
-    print("Trip is not defined! / Check your spelling!")      
+    while True:
+        packinglist_choice = input("Which trips packing-list would you like to select? ")  
+        for trips in list_of_trips:
+            if trips["Name"].lower().strip() == packinglist_choice.lower().strip():
+                filled_trip = trips
+                return filled_trip
+        print("Trip is not defined! / Check your spelling!")      
 
 def get_status_text(item) : #Hilfsfunktion, damit wir packing status nicht einfach True oder False haben sondern False = Unpacked True = Packed (Schönere klarere Darstellung)
     if item ["Packing Status"] == True : 
@@ -237,21 +250,30 @@ def Show_Packing_Progress(trip):
     percentage = packed_items / total_items * 100
     percentage = round(percentage)
 
-    print(packed_items, "of", total_items, "items packed -", str(percentage) + "%")
+    print(f"\033[92m{packed_items} of {total_items} items packed - {percentage}%\033[0m")
  
 def add_item(trip):
     new_item = input("What new item would you like to add? ")
-    new_item_amount = int(input("How much/many would you like to add? "))
-    new_item_category = input("What is the items Category? ")
-    if new_item == "" or new_item_amount == "":
+    while True:
+        try:
+            new_item_amount = int(input("How much/many would you like to add? "))
+            if new_item_amount <= 0:
+                print("Please enter a Number bigger than 0. ")
+            else:
+                break
+        except ValueError:      #Acceptance Criteria: Duration must be a positive number ("seven" instead of 7 prevented)
+            print("Please enter a valid number. ")
+    new_item_category = input("What is the items Category? ")        
+    if new_item.strip() == "":
         print("No item definded/no amount specified")
     elif new_item_amount <= 0:
         print("Quantity cannot be 0 or lower")
     
     else:
-        if new_item_category == "":
+        if new_item_category.strip() == "":
             new_item_category = "Undefined"
-        trip.append({"Name" : new_item, "Quantity" : new_item_amount, "Category" : "undefined", "Packing Status" : False})
+            return new_item_category
+        trip.append({"Name" : new_item, "Quantity" : new_item_amount, "Category" : new_item_category, "Packing Status" : False})
         return show_items(trip)
        
        
@@ -260,7 +282,15 @@ def edit_item(trip):
     item_choice = input("Name Item to edit: ")    
     for items in packing_list:
         if items["Name"].lower().strip() == item_choice.lower().strip():
-            updated_quantity = int(input("How much/many do you want/need? "))
+            while True:
+                    try:
+                        updated_quantity = int(input("What is the new Amount/Quantity "))
+                        if updated_ <= 0:
+                            print("Please enter a Number bigger than 0. ")
+                        else:
+                            break
+                    except ValueError:      #Acceptance Criteria: Duration must be a positive number ("seven" instead of 7 prevented)
+                        print("Please enter a valid number. ")
             if updated_quantity <= 0:
                 print("Quantity cannot be 0 or lower")
             else:
@@ -336,71 +366,70 @@ def selection():
         print("14  Exit")
         
 
-        Choice = int(input("Choose Function "))
-        if Choice == 1:
+        Choice = input("Choose Function ")
+        if Choice == "1":
             Generate_Trip()
-        elif Choice == 2:
+        elif Choice == "2":
             if list_of_trips:
                 choose_packinglist()
             else:
                 print("No Trips defined. Please generate Trip.")
-        elif Choice == 3:   
+        elif Choice == "3":   
             if list_of_trips:
                 show_items(filled_trip["packing_list"])
             else:
                 print("No Trips defined. Please generate Trip.")
-        elif Choice == 4:
+        elif Choice == "4":
             if list_of_trips:
                 show_unpacked_items(filled_trip["packing_list"])
             else:
                 print("No Trips defined. Please generate Trip.")
-        elif Choice == 5:
+        elif Choice == "5":
             if list_of_trips:    
                 add_item(filled_trip["packing_list"])
             else:
                 print("No Trips defined. Please generate Trip.")    
-        elif Choice == 6:
+        elif Choice == "6":
             if list_of_trips:
                 delete_item(filled_trip["packing_list"])    
             else:
                 print("No Trips defined. Please generate Trip.")       
-        elif Choice == 7:
+        elif Choice == "7":
             if list_of_trips:
                 edit_item(filled_trip["packing_list"])
             else:
                 print("No Trips defined. Please generate Trip.")    
-        elif Choice == 8:
+        elif Choice == "8":
             if list_of_trips:
                 Mark_Item_As_Packed(filled_trip["packing_list"])
             else:
                 print("No Trips defined. Please generate Trip.")
-        elif Choice == 9:
+        elif Choice == "9":
             if list_of_trips:
                 Mark_Item_As_Unpacked(filled_trip["packing_list"])
             else:
                 print("No Trips defined. Please generate Trip.")    
-        elif Choice == 10:
+        elif Choice == "10":
             if list_of_trips:
                 Show_Packing_Progress(filled_trip["packing_list"])
             else:
                 print("No Trips defined. Please generate Trip.")    
-        elif Choice == 11: 
+        elif Choice == "11": 
             if list_of_trips:
                 search_item(filled_trip["packing_list"])
             else:
                 print("No Trips defined. Please generate Trip.")
-        elif Choice == 12:
+        elif Choice == "12":
             if list_of_trips:
                 Save_Data()
             else:
                 print("No Data to save. Please generate Trip.")
-        elif Choice == 13:
+        elif Choice == "13":
             Load_Data()
-        elif Choice == 14:
+        elif Choice == "14":
             break
         else:
             print("Function not definded!")
-            return None
 
 
 #Function_1 = selection() #Function 1 = Aktueller Trip, könnten wir umbennennen (Zugriffspunkt für alle Funktionen)
