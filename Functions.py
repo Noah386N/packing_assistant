@@ -237,7 +237,13 @@ def Show_Packing_Progress(trip):
     percentage = packed_items / total_items * 100
     percentage = round(percentage)
 
-    print(packed_items, "of", total_items, "items packed -", str(percentage) + "%")
+    if packed_items == total_items:
+        color = "\033[92m"
+    else:
+        color = "\033[91m"
+
+    print(f"{color}{packed_items} of {total_items} items packed - {percentage}%\033[0m")
+
  
 def add_item(trip):
     new_item = input("What new item would you like to add? ")
