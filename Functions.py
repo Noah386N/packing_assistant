@@ -1,12 +1,11 @@
+import math
+from copy import deepcopy
+import json                                          
+from General_Data import Beach_Trip, Skiing_Trip
+
 packing_list_1 = []
 list_of_trips = []
 filled_trip = None
-#importing python math package in order to calculate rounding up/down etc
-import math                                             
-from General_Data import Beach_Trip, Skiing_Trip
-#importing deepcopy so when creating packing lists the original version isnt changed
-from copy import deepcopy
-import json
 
 #Festlegen des Current trips (trip der durhc selection kreeirt wird, ist immer der current trip, so können wir später evtl. erweitern falls wir mehrere trips haben wollen)
 Function_1= None #Function_1 = unser aktueller trip, wir müssen Variable schon hier definieren, damit man zb Funktion 2 nicht aufrufen kann, ohne das Function_1 etwas enthält (Würde sonst abstürzen weil trip leer = Show Items funktioniert nicht)
@@ -66,7 +65,6 @@ def Generate_Trip():
     filled_trip["Name"] = name
     list_of_trips.append(filled_trip)       #Trip gets added to the list of trips for choose_packinglist choice
     return filled_trip
-#Is it possible it runs into an error if you first type in a wrong input so ex. misspelled "Skiing" and then try again? 
 
 def choose_packinglist() : 
     global filled_trip
@@ -189,9 +187,7 @@ def search_item(trip):
         print("-----------------------------------------------------------------------------------------------")
     else:
         print("No Item found.")
-
     
-
 
 # User_story_7
 def Mark_Item_As_Packed(trip):
