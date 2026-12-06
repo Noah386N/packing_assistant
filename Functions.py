@@ -250,7 +250,6 @@ def Show_Packing_Progress(trip):
     percentage = packed_items / total_items * 100
     percentage = round(percentage)
 
-<<<<<<< HEAD
     if packed_items == total_items:
         color = "\033[92m"
     else:
@@ -258,9 +257,6 @@ def Show_Packing_Progress(trip):
 
     print(f"{color}{packed_items} of {total_items} items packed - {percentage}%\033[0m")
 
-=======
-    print(f"\033[92m{packed_items} of {total_items} items packed - {percentage}%\033[0m")
->>>>>>> d7472936666318961dab598755cdda231c92c374
  
 def add_item(trip):
     new_item = input("What new item would you like to add? ")
@@ -295,7 +291,7 @@ def edit_item(trip):
             while True:
                     try:
                         updated_quantity = int(input("What is the new Amount/Quantity "))
-                        if updated_ <= 0:
+                        if updated_  <= 0:
                             print("Please enter a Number bigger than 0. ")
                         else:
                             break
