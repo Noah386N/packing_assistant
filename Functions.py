@@ -251,7 +251,7 @@ def Show_Packing_Progress(trip):
     percentage = round(percentage)
 
     if packed_items == total_items:
-        color = "\033[92m"
+        color = "\033[38;2;0;255;0m"
     else:
         color = "\033[91m"
 
@@ -278,7 +278,7 @@ def add_item(trip):
     else:
         if new_item_category.strip() == "":
             new_item_category = "Undefined"
-            return new_item_category
+            
         trip.append({"Name" : new_item, "Quantity" : new_item_amount, "Category" : new_item_category, "Packing Status" : False})
         return show_items(trip)
        
@@ -291,7 +291,7 @@ def edit_item(trip):
             while True:
                     try:
                         updated_quantity = int(input("What is the new Amount/Quantity "))
-                        if updated_  <= 0:
+                        if updated_quantity  <= 0:
                             print("Please enter a Number bigger than 0. ")
                         else:
                             break
